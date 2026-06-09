@@ -3,6 +3,8 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Github, Linkedin, Youtube, Mail, ArrowUpRight, Phone, MapPin } from 'lucide-react';
 import { PROJECTS, SKILLS, SOCIALS } from './constants';
+import { UniverseBackground } from './components/UniverseBackground';
+import { GabrielChat } from './components/GabrielChat';
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 const BG     = '#080808';
@@ -64,8 +66,10 @@ const Hero = () => {
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section ref={ref} style={{ height: '100vh', position: 'relative', overflow: 'hidden', background: BG, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <motion.div style={{ y, opacity, textAlign: 'center', padding: '0 1.5rem' }}>
+    <section ref={ref} style={{ height: '100vh', position: 'relative', overflow: 'hidden', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      {/* Bottom gradient so hero fades to solid for next section */}
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: `linear-gradient(to bottom, transparent, ${BG})`, pointerEvents: 'none', zIndex: 1 }} />
+      <motion.div style={{ y, opacity, textAlign: 'center', padding: '0 1.5rem', position: 'relative', zIndex: 2 }}>
         <motion.p
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7 }}
@@ -130,7 +134,7 @@ const Hero = () => {
       {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
-        style={{ position: 'absolute', bottom: '2.5rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
+        style={{ position: 'absolute', bottom: '2.5rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', zIndex: 2 }}
       >
         <span style={{ fontFamily: '"Space Mono", monospace', fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: MUTED }}>Scroll</span>
         <motion.div
@@ -139,7 +143,7 @@ const Hero = () => {
         />
       </motion.div>
 
-      <div style={{ position: 'absolute', bottom: '2.5rem', right: '2.5rem' }}>
+      <div style={{ position: 'absolute', bottom: '2.5rem', right: '2.5rem', zIndex: 2 }}>
         <span style={{ fontFamily: '"Space Mono", monospace', fontSize: '0.6rem', letterSpacing: '0.1em', color: MUTED }}>Lebanon — 2025</span>
       </div>
     </section>
@@ -447,6 +451,7 @@ const Contact = () => (
 export default function App() {
   return (
     <div style={{ background: BG, minHeight: '100vh', color: TEXT }}>
+      <UniverseBackground />
       <Grain />
       <ScrollBar />
       <Nav />
@@ -456,6 +461,7 @@ export default function App() {
       <Work />
       <SkillsSection />
       <Contact />
+      <GabrielChat />
     </div>
   );
 }
